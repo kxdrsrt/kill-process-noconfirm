@@ -4,7 +4,6 @@ import {
   clearSearchBar,
   closeMainWindow,
   Color,
-  confirmAlert,
   getPreferenceValues,
   Icon,
   List,
@@ -101,37 +100,20 @@ export default function ProcessList() {
 
   const killProcess = async (process: Process, force: boolean = false) => {
     const processName = process.processName === "-" ? `process ${process.id}?` : process.processName;
-    if (
-      !(await confirmAlert({
-        title: `${force ? "Force " : ""}Kill ${processName}?`,
-        rememberUserChoice: true,
-      }))
-    ) {
-      showToast({
-        title: `Cancelled Killing ${processName}`,
-        style: Toast.Style.Failure,
-      });
-      return;
-    }
     exec(`zsh -c '${force ? "sudo " : ""}kill -9 ${process.id}'`, (error) => {
       if (error) {
-        if (force) {
-          confirmAlert({
-            title: `Failed Killing ${processName}`,
-            message:
-              "Please ensure that touch id/password prompt is enabled for sudo: https://dev.to/siddhantkcode/enable-touch-id-authentication-for-sudo-on-macos-sonoma-14x-4d28",
-            primaryAction: {
-              title: "Open Link",
-              onAction: () =>
-                open("https://dev.to/siddhantkcode/enable-touch-id-authentication-for-sudo-on-macos-sonoma-14x-4d28"),
-            },
-          });
-        } else {
-          showToast({
-            title: `Failed Killing ${processName}`,
-            style: Toast.Style.Failure,
-          });
-        }
+        showToast({
+          title: `Failed Killing ${processName}`,
+          message: force ? "Please ensure that touch id/password prompt is enabled for sudo" : undefined,
+          style: Toast.Style.Failure,
+          primaryAction: force
+            ? {
+                title: "Open Help Link",
+                onAction: () =>
+                  open("https://dev.to/siddhantkcode/enable-touch-id-authentication-for-sudo-on-macos-sonoma-14x-4d28"),
+              }
+            : undefined,
+        });
         return;
       }
       showToast({

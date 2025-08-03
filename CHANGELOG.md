@@ -1,5 +1,10 @@
 # Kill Process Changelog
 
+## [Removed Confirmation Dialog] - 2025-08-03
+
+- Removed confirmation dialog when killing processes
+- Processes are now killed immediately without requiring confirmation
+
 ## [Added force kill] - 2025-06-10
 
 - Force kills the chosen process with sudo (requires enabling sudo authentication with fingerprint)

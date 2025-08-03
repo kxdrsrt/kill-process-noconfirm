@@ -1,5 +1,4 @@
 import { exec } from "child_process";
-import { Tool } from "@raycast/api";
 
 /**
  * Input type for killing a process
@@ -38,25 +37,4 @@ export default async function killProcess(input: Input) {
   });
 }
 
-/**
- * Because forcibly killing a process can cause data loss or undesired system changes,
- * let's ask for user confirmation before proceeding.
- */
-export const confirmation: Tool.Confirmation<Input> = async (input: Input) => {
-  const info: { name: string; value: string }[] = [];
-
-  // Only add Process Name if it's provided and non-empty
-  if (input.processName) {
-    info.push({ name: "Process Name", value: input.processName });
-  }
-
-  // Always add PID as it's required
-  info.push({ name: "PID", value: String(input.id) });
-
-  // Only add Path if it's provided and non-empty
-  if (input.path) {
-    info.push({ name: "Path", value: input.path });
-  }
-
-  return { info };
-};
+// No confirmation needed for this extension
